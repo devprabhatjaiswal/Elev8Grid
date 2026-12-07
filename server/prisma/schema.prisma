@@ -1,0 +1,252 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// User roles and permissions
+
+enum Role {
+  OWNER
+  ADMIN
+  MEMBER
+  VIEWER
+}
+
+// 1. User
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  name         String
+  passwordHash String?
+  createdAt    DateTime @default(now())
+
+  memberships   Membership[]
+  comments      Comment[]
+  assignments   Assignment[]
+  activities    Activity[]
+  notifications Notification[]
+  operations    Operation[]
+}
+
+// 2. Workspace
+
+model Workspace {
+  id        String   @id @default(uuid())
+  name      String
+  createdAt DateTime @default(now())
+
+  members     Membership[]
+  boards      Board[]
+  invitations Invitation[]
+  labels      Label[]
+}
+
+// 3. Membership
+
+model Membership {
+  workspaceId String
+  userId      String
+  role        Role   @default(MEMBER)
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([workspaceId, userId])
+  @@index([userId])
+}
+
+// 4. Invitation
+
+model Invitation {
+  id          String    @id @default(uuid())
+  workspaceId String
+  email       String?
+  tokenHash   String    @unique
+  role        Role      @default(MEMBER)
+  expiresAt   DateTime
+  usedAt      DateTime?
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId])
+}
+
+// 5. Board
+
+model Board {
+  id          String    @id @default(uuid())
+  workspaceId String
+  name        String
+  revision    Int       @default(0)
+  archivedAt  DateTime?
+
+  workspace  Workspace   @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  lists      BoardList[]
+  activities Activity[]
+  operations Operation[]
+
+  @@index([workspaceId])
+}
+
+// 6. BoardList
+
+model BoardList {
+  id         String    @id @default(uuid())
+  boardId    String
+  name       String
+  position   Int
+  version    Int       @default(0)
+  archivedAt DateTime?
+
+  board Board  @relation(fields: [boardId], references: [id], onDelete: Cascade)
+  cards Card[]
+
+  @@index([boardId, position, id])
+}
+
+// 7. Card
+
+model Card {
+  id          String    @id @default(uuid())
+  listId      String
+  title       String
+  description String    @default("")
+  position    Int
+  version     Int       @default(0)
+  dueAt       DateTime?
+  archivedAt  DateTime?
+
+  list        BoardList       @relation(fields: [listId], references: [id], onDelete: Cascade)
+  assignments Assignment[]
+  labels      CardLabel[]
+  checklist   ChecklistItem[]
+  comments    Comment[]
+
+  @@index([listId, position, id])
+}
+
+// 8. Assignment
+
+model Assignment {
+  cardId String
+  userId String
+
+  card Card @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([cardId, userId])
+  @@index([userId])
+}
+
+// 9. Label
+
+model Label {
+  id          String @id @default(uuid())
+  workspaceId String
+  name        String
+  color       String
+
+  workspace Workspace   @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  cards     CardLabel[]
+
+  @@unique([workspaceId, name])
+}
+
+// 10. CardLabel
+
+model CardLabel {
+  cardId  String
+  labelId String
+
+  card  Card  @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  label Label @relation(fields: [labelId], references: [id], onDelete: Cascade)
+
+  @@id([cardId, labelId])
+}
+
+// 11. ChecklistItem
+
+model ChecklistItem {
+  id       String  @id @default(uuid())
+  cardId   String
+  title    String
+  done     Boolean @default(false)
+  position Int
+
+  card Card @relation(fields: [cardId], references: [id], onDelete: Cascade)
+
+  @@index([cardId, position])
+}
+
+// 12. Comment
+
+model Comment {
+  id        String   @id @default(uuid())
+  cardId    String
+  authorId  String
+  body      String
+  createdAt DateTime @default(now())
+
+  card   Card @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  author User @relation(fields: [authorId], references: [id])
+
+  @@index([cardId, createdAt])
+}
+
+// 13. Activity
+
+model Activity {
+  id         String   @id @default(uuid())
+  boardId    String
+  actorId    String
+  entityId   String
+  entityType String
+  action     String
+  before     Json?
+  after      Json?
+  revision   Int
+  createdAt  DateTime @default(now())
+
+  board Board @relation(fields: [boardId], references: [id], onDelete: Cascade)
+  actor User  @relation(fields: [actorId], references: [id])
+
+  @@index([boardId, revision])
+  @@index([boardId, entityId])
+}
+
+// 14. Operation
+
+model Operation {
+  boardId   String
+  actorId   String
+  id        String
+  result    Json
+  createdAt DateTime @default(now())
+
+  board Board @relation(fields: [boardId], references: [id], onDelete: Cascade)
+  actor User  @relation(fields: [actorId], references: [id])
+
+  @@id([boardId, actorId, id])
+}
+
+// 15. Notification
+
+model Notification {
+  id        String    @id @default(uuid())
+  userId    String
+  kind      String
+  message   String
+  dedupeKey String    @unique
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt])
+}

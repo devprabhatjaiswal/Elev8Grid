@@ -1,7 +1,28 @@
+
+# Dependencies
 node_modules/
+
+# Production builds
 dist/
+
+# Environment variables
 .env
 .env.*
 !.env.example
+
+# Test coverage
 coverage/
+
+# Logs
 *.log
+
+# Temporary backups
+package-lock.backup
+*.bak
+
+# TypeScript cache
+*.tsbuildinfo
+
+# Operating system files
+.DS_Store
+Thumbs.db
