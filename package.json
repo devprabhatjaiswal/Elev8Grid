@@ -1,0 +1,1 @@
+{"name":"elev8grid","private":true,"workspaces":["client","server"],"scripts":{"dev":"concurrently -k \"npm run dev -w client\" \"npm run dev -w server\"","build":"npm run build -w client && npm run build -w server","test":"npm run test -w server"},"devDependencies":{"concurrently":"^9.1.2"},"engines":{"node":">=22"}}
