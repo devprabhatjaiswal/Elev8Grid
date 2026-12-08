@@ -3,229 +3,260 @@
 
 **Plan. Collaborate. Elevate.**
 
-Elev8Grid is a real-time collaborative task board being developed
-for the Full Stack Developer recruitment assignment at Elevexa AI.
+A real-time collaborative task board being developed for
+the Elevexa AI Full Stack Developer recruitment assignment.
 
-The application aims to help teams organize tasks, manage projects
-and collaborate on shared boards.
+Developed by Prabhat Jaiswal.
 
-## Current Development Status
+## Project Status
 
-Step 02 - Database Design and Configuration.
+Step 03 — User Authentication completed.
 
 ## Technology Stack
 
-| Component | Technology |
-|---|---|
-| Frontend | React, TypeScript, Vite |
-| Backend | Node.js, Express, TypeScript |
-| Database | PostgreSQL (Neon) |
-| ORM | Prisma 6.19.0 |
-| Testing | Vitest, Supertest |
-| Version Control | Git and GitHub |
+- Frontend: React, TypeScript, Vite
+- Backend: Node.js, Express, TypeScript
+- Database: PostgreSQL (Neon)
+- ORM: Prisma
+- Authentication: JWT, bcryptjs, HTTP-only cookies
+- Validation: Zod
+- Testing: Vitest, Supertest
+- Version Control: Git and GitHub
 
 ## Implemented Features
 
-- Responsive task board interface.
-- Workspace and board preview.
-- Task cards and read-only task details.
-- Search, priority and assignee filters.
-- API health monitoring.
-- PostgreSQL database integration.
-- Relational database schema with 15 models.
-- Database migrations and demo seeding.
-- Database connectivity health endpoint.
-- Automated API and database integration tests.
-- JSON error handling.
+### Application Foundation
+
+- Responsive task board interface
+- Workspace sidebar
+- Task search and filters
+- Task details dialog
+- Application health monitoring
+
+### Database
+
+- PostgreSQL database integration
+- 15 relational database models
+- Prisma migrations
+- Demo database seeding
+- Database health monitoring
+- Database persistence verification
+
+### Authentication
+
+- User registration
+- Email and password login
+- Secure password hashing using bcrypt
+- JWT-based authentication
+- HTTP-only session cookies
+- One-hour session expiration
+- Protected user profile endpoint
+- Duplicate email prevention
+- Input validation
+- Authentication rate limiting
+- Trusted origin validation
+- Login and registration interface
+- Password visibility toggle
+- Session restoration on page refresh
+- Logout functionality
+
+## Project Structure
+
+    Elev8Grid/
+    ├── client/
+    │   └── src/
+    │       ├── auth/
+    │       ├── components/
+    │       ├── main.tsx
+    │       └── style.css
+    ├── server/
+    │   ├── prisma/
+    │   │   ├── migrations/
+    │   │   ├── schema.prisma
+    │   │   ├── seed.ts
+    │   │   └── check.ts
+    │   ├── src/
+    │   │   ├── auth/
+    │   │   ├── app.ts
+    │   │   ├── db.ts
+    │   │   └── index.ts
+    │   └── .env.example
+    ├── README.md
+    ├── PROGRESS.md
+    ├── AI_USAGE.md
+    └── package.json
 
 ## Prerequisites
 
-- Node.js 22.12+ (supported Node.js release)
+- Node.js 22.12+ on a supported release
 - npm
+- PostgreSQL or Neon database
 - Git
-- PostgreSQL database or Neon account
 
-Development has been verified using Node.js 24.20.0.
+Development environment: Node.js 24.
 
-## Local Installation
-
-Clone the repository:
+## Installation
 
     git clone https://github.com/devprabhatjaiswal/Elev8Grid.git
     cd Elev8Grid
-
-Install dependencies:
-
     npm install
 
-Create the environment file on Windows:
+## Environment Configuration
 
-    copy server\.env.example server\.env
+Copy server/.env.example to server/.env.
 
-Configure the following variables in server/.env:
+Configure the following variables:
 
-    DATABASE_URL="YOUR_POSTGRESQL_CONNECTION_STRING"
-    DIRECT_URL="YOUR_DIRECT_POSTGRESQL_CONNECTION_STRING"
+    DATABASE_URL="YOUR_POOLED_DATABASE_URL"
+    DIRECT_URL="YOUR_DIRECT_DATABASE_URL"
+    JWT_SECRET="YOUR_SECURE_RANDOM_SECRET"
+    JWT_EXPIRES_IN="1h"
+    NODE_ENV="development"
+    APP_ORIGIN="http://localhost:5173"
 
-Use the pooled connection for application queries and the direct
-connection for database migrations.
+Generate a secure JWT secret:
 
-Never commit actual database credentials.
+    node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"
+
+Never commit real environment credentials.
+
+The current authentication implementation uses a fixed
+one-hour session duration.
 
 ## Database Setup
 
-Generate the Prisma Client:
-
     npm run db:generate
-
-Apply existing database migrations:
-
     npm run db:deploy
-
-Insert demonstration records:
-
     npm run db:seed
-
-Verify database operations:
-
     npm run test:db
 
-Open Prisma Studio:
+The seed creates demonstration board data but does not
+create usable login credentials.
 
-    npm run db:studio
+Register an account through the application.
 
-If Windows prevents Prisma Studio from opening the browser:
-
-    cd server
-    npx prisma studio --browser none
-
-Open http://localhost:5555 manually.
-
-## Running the Application
-
-From the project root:
+## Run Locally
 
     npm run dev
 
-| Service | URL |
-|---|---|
-| Frontend | http://localhost:5173 |
-| Backend Health | http://localhost:4000/api/health |
-| Database Health | http://localhost:4000/api/health/db |
-| Prisma Studio | http://localhost:5555 |
+Frontend:
 
-## Database Models
+http://localhost:5173
 
-1. User
-2. Workspace
-3. Membership
-4. Invitation
-5. Board
-6. BoardList
-7. Card
-8. Assignment
-9. Label
-10. CardLabel
-11. ChecklistItem
-12. Comment
-13. Activity
-14. Operation
-15. Notification
+Backend:
 
-The schema provides the foundation for authentication, workspace
-permissions, task management, activity history and future
-real-time synchronization.
+http://localhost:4000
 
 ## API Endpoints
 
 | Method | Endpoint | Description |
-|---|---|---|
+|--------|----------|-------------|
 | GET | /api/health | Application health |
-| GET | /api/health/db | Database connectivity |
+| GET | /api/health/db | Database health |
+| POST | /api/auth/register | Register account |
+| POST | /api/auth/login | Login |
+| GET | /api/auth/me | Authenticated profile |
+| POST | /api/auth/logout | Logout |
 
-The database endpoint returns HTTP 200 when the database is
-available and HTTP 503 when it is unavailable.
+Authentication uses HTTP-only cookies.
 
-Unknown routes return HTTP 404 with a JSON error response.
+State-changing authentication requests require a
+trusted Origin header.
 
 ## Testing
 
-Run automated API tests:
-
     npm test
-
-Run TypeScript checking:
-
     npm run typecheck -w server
-
-Run database integration tests:
-
-    npm run test:db
-
-Create production builds:
-
     npm run build
-
-Check dependency vulnerabilities:
-
+    npm run test:db
     npm audit
 
-## Verification Results
+### Step 03 Verification Results
 
-- Automated API tests: 4 of 4 passed.
-- Database read/write and relationships: Passed.
-- TypeScript checking: Passed.
-- Frontend production build: Passed.
-- Backend production build: Passed.
-- Last recorded npm audit: 0 vulnerabilities.
+- 4 existing API tests passed.
+- 20 authentication tests reported passed.
+- 11 manual backend checks passed.
+- 17 manual frontend checks passed.
+- Database persistence check passed.
+- TypeScript checking and production build passed.
+- Dependency audit reported zero vulnerabilities.
 
-These results were obtained during local development.
+Authentication unit and API tests use a mocked database.
+Manual authentication tests use the development database.
 
-## Planned Architecture
+## Architecture
 
-React Client
-    |
-Express REST API / Socket.IO
-    |
-Transactional Mutation Service
-    |
-Prisma ORM
-    |
-PostgreSQL Database
+Current architecture:
 
-IndexedDB will be used for offline operation storage.
-Server-authoritative revisions and operation IDs will support
-future concurrency and synchronization features.
+    React Client
+         |
+    Express REST API
+         |
+    Authentication Middleware
+         |
+    Prisma ORM
+         |
+    PostgreSQL Database
 
-No hosted synchronization engine is planned.
+Planned architecture:
+
+    React Client
+         |
+    REST API + Socket.IO
+         |
+    Permission and Mutation Services
+         |
+    Transactional PostgreSQL Storage
+
+IndexedDB will be used for offline operations.
+
+Real-time synchronization will be implemented without
+a ready-made synchronization engine.
 
 ## Current Limitations
 
-- The frontend currently displays static sample tasks.
-- Authentication is not implemented yet.
-- Database seed records do not provide login credentials.
-- Workspace permissions are represented in the schema but are
-  not yet enforced by application routes.
+- Board data displayed in the UI is still a local preview.
+- Workspace permissions are not implemented yet.
 - Real-time collaboration is not implemented yet.
-- Offline synchronization and conflict handling are pending.
-- API health polling does not represent WebSocket connectivity.
-- Dependency overrides for deepmerge-ts and effect require
-  continued compatibility testing.
-- Production deployment and load testing are pending.
+- Offline synchronization is not implemented yet.
+- Logout clears the browser cookie but does not revoke
+  independently copied JWTs.
+- Rate limiting uses in-memory storage.
+- Automatic session expiry handling in an open dashboard
+  is pending.
+- Production HTTPS and proxy configuration are pending.
+- Email verification and password recovery are not implemented.
 
-## Development Documentation
+Prisma dependency overrides for deepmerge-ts and effect
+were introduced to address reported vulnerabilities.
+Compatibility must continue to be verified.
 
-- PROGRESS.md - Development milestones and verification.
-- AI_USAGE.md - AI assistance and development disclosures.
+## Development Roadmap
+
+1. Application initialization
+2. PostgreSQL database integration
+3. User authentication
+4. Workspace and role management
+5. Board, list and card management
+6. Advanced card features
+7. Drag and drop
+8. Real-time collaboration
+9. Concurrency control
+10. Offline synchronization
+11. Security and access revocation
+12. Activity history and undo
+13. Search, filters and notifications
+14. Automated and load testing
+15. Deployment and documentation
+
+## AI Usage
+
+AI assistance is disclosed in AI_USAGE.md.
 
 ## Developer
 
 Prabhat Jaiswal
+B.Tech Computer Science and Engineering
 
-B.Tech - Computer Science and Engineering
-
-GitHub: https://github.com/devprabhatjaiswal
-
-## Project Status
-
-Under active development.
+GitHub:
+https://github.com/devprabhatjaiswal/Elev8Grid

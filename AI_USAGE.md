@@ -1,166 +1,157 @@
 
-# Elev8Grid - AI Usage Disclosure
+# AI Usage Disclosure
+
+## Project
+
+Elev8Grid — Real-Time Collaborative Task Board
 
 Developer: Prabhat Jaiswal
-Assignment: Real-Time Collaborative Task Board
-AI Tool: ChatGPT
 
-## Purpose
+## AI Tool Used
 
-AI assistance is being used during development as permitted
-by the recruitment assignment.
+ChatGPT by OpenAI.
 
-This document records the actual assistance received,
-development issues, suggested solutions and local verification.
+AI assistance is used for architecture planning,
+code generation, debugging, testing and documentation.
 
-## Step 01 - Project Initialization
+## Step 01 — Application Initialization
 
-### AI Assistance
+AI assistance included:
 
-ChatGPT assisted with:
+- Initial project architecture and scaffold
+- React dashboard implementation
+- Express API foundation
+- Task card and task details components
+- Search and filtering implementation
+- Health monitoring
+- Automated smoke tests
+- Development documentation
 
-- Initial project architecture and folder structure.
-- React and Express project scaffolding.
-- TypeScript configuration.
-- Task board interface and reusable components.
-- Search and filter functionality.
-- Read-only task detail dialog.
-- API health monitoring.
-- Automated API smoke tests.
-- Project documentation.
+The developer selected the Elev8Grid name and branding,
+configured the local environment, executed the tests
+and committed the application to GitHub.
 
-The project name Elev8Grid was selected by the developer.
-ChatGPT applied the selected branding throughout the project.
+### Issues and Corrections
 
-### Developer Contributions
+Initial Vitest dependencies had reported vulnerabilities.
+The developer upgraded Vitest to version 5.1.2 and
+verified the application through tests and builds.
 
-- Selected the project name.
-- Configured the local development environment.
-- Installed project dependencies.
-- Executed automated tests and production builds.
-- Performed manual interface testing.
-- Created the GitHub repository.
-- Committed and pushed the initial project.
+## Step 02 — Database Integration
 
-### Verification
+AI assistance included:
 
-- Two automated API tests passed.
-- Frontend and backend builds passed.
-- Manual interface checks were performed.
+- Relational database schema design
+- Prisma model generation
+- Database configuration
+- Migration instructions
+- Seed script generation
+- Database persistence checks
+- Database health API
+- TypeScript configuration
+- Dependency troubleshooting
 
-## Step 02 - Database Design and Configuration
+### Issues and Corrections
 
-### AI Assistance
+1. The initial Prisma schema was empty.
+   The schema was populated and validated.
 
-ChatGPT assisted with:
+2. Prisma dependencies reported vulnerabilities.
+   Dependency overrides were applied and tested.
 
-- PostgreSQL and Prisma architecture.
-- Relational database schema design.
-- Database relationships and indexes.
-- Environment variable configuration.
-- Database migration instructions.
-- Demo seed script.
-- Database integration test script.
-- Database connection utility.
-- Database health endpoint.
-- Automated database health API tests.
-- TypeScript configuration troubleshooting.
-- Dependency vulnerability troubleshooting.
-- Documentation updates.
+3. TypeScript configuration required separate
+   development and production build settings.
 
-### Developer Contributions
+4. The seed transaction failed with Prisma error P2028.
+   The transaction timeout was increased and the
+   seed was successfully executed.
 
-- Selected Neon as the PostgreSQL hosting provider.
-- Configured the Neon database.
-- Configured local database connection credentials.
-- Installed Prisma and supporting dependencies.
-- Applied the database migration.
-- Executed database seeding.
-- Executed database integration tests.
-- Applied and tested suggested configuration changes.
-- Verified the application locally.
+5. Prisma Studio encountered a Windows spawn error.
+   Running Studio without automatic browser launch
+   provided a working alternative.
 
-## AI-Assisted Debugging
+The developer configured Neon PostgreSQL, executed
+migrations, verified persistence and committed the changes.
 
-### Issue 1 - Dependency Vulnerabilities
+## Step 03 — Authentication
 
-The initial Prisma dependency tree produced four high-severity
-npm audit findings.
+AI assistance included:
 
-ChatGPT suggested dependency overrides for deepmerge-ts
-and effect.
+- Authentication architecture planning
+- bcrypt password hashing implementation
+- JWT signing and verification
+- HTTP-only cookie configuration
+- Authentication middleware
+- Registration, login, profile and logout endpoints
+- Zod request validation
+- Authentication rate limiting
+- Trusted origin validation
+- Login and registration interface
+- Responsive CSS styling
+- React authentication context
+- Frontend API integration
+- Dashboard authentication integration
+- Automated authentication test generation
+- Manual testing instructions
+- Documentation updates
 
-The initial installation did not apply the overrides correctly.
-The lockfile and installed dependencies were regenerated.
+### Security Decisions
 
-Result: npm audit reported zero vulnerabilities.
+- Passwords are hashed rather than stored as plain text.
+- Authentication tokens are stored in HTTP-only cookies.
+- JWT verification restricts the signing algorithm.
+- Session duration is one hour.
+- State-changing authentication requests validate Origin.
+- Authentication responses are not cached.
+- Sensitive environment variables are excluded from Git.
 
-The major-version dependency override remains a compatibility
-risk and requires further testing.
+### Issues and Corrections
 
-### Issue 2 - TypeScript Root Directory
+1. Authentication profile endpoint initially returned 404.
+   Application configuration was checked and the backend
+   was restarted. The endpoint subsequently returned
+   the expected 401 response.
 
-The TypeScript configuration included Prisma scripts outside
-the configured source root directory.
+2. A JWT secret appeared in shared terminal output.
+   AI recommended rotating the secret and avoiding
+   sharing authentication credentials.
 
-ChatGPT suggested separating development type checking from
-production compilation using tsconfig.build.json.
+3. Authentication tests were designed with mocked
+   database operations to avoid modifying real data.
 
-Result: TypeScript checking and production builds passed.
+### Developer Verification
 
-### Issue 3 - Prisma Seed Transaction
+The developer performed manual authentication API tests,
+frontend testing, automated test execution, TypeScript
+checking, production builds and database verification.
 
-The initial seed script encountered a P2028 transaction error.
+The developer reported successful completion of these
+checks. The final dependency audit reported zero
+vulnerabilities.
 
-ChatGPT suggested increasing the transaction timeout.
+### Remaining Limitations
 
-Result: Database seeding subsequently completed successfully.
-The precise underlying cause was not independently established.
+- Mocked tests do not replace full integration tests.
+- In-memory rate limiting is not distributed.
+- Logout does not revoke independently copied JWTs.
+- Production security configuration requires further work.
+- Workspace permissions and real-time synchronization
+  are not yet implemented.
 
-### Issue 4 - Prisma Studio Startup
+## Responsible AI Usage
 
-Prisma Studio encountered a Windows spawn EPERM error.
+AI-generated code is reviewed and tested during
+development.
 
-ChatGPT suggested launching Prisma Studio without automatic
-browser opening:
+No existing open-source task board has been forked
+or copied as the application foundation.
 
-    npx prisma studio --browser none
+No ready-made real-time synchronization engine has
+been introduced.
 
-Result: Prisma Studio started successfully.
+AI-generated suggestions may contain errors and require
+developer verification.
 
-## Verification of AI-Generated Code
-
-The developer executed the following checks locally:
-
-- npm test
-- npm run build
-- npm run typecheck -w server
-- npm run test:db
-- npm audit
-- Prisma schema validation
-- Prisma Client generation
-- Database migration
-- Database seeding
-
-Latest automated API test result: 4 of 4 passed.
-
-AI-generated suggestions are not considered verified until
-they have been reviewed and tested.
-
-## Originality and Development Approach
-
-The project is being developed incrementally using general-purpose
-frameworks and libraries.
-
-The current implementation was not intentionally copied or
-forked from an existing task board application.
-
-No ready-made synchronization engine has been introduced.
-
-## Developer Responsibility
-
-The developer is responsible for understanding, reviewing,
-testing and explaining the submitted implementation.
-
-Further AI assistance, mistakes, fixes and independently
-implemented changes will be recorded as development continues.
+The developer is responsible for understanding the
+implementation and explaining it during the technical
+review.

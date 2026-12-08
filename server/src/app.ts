@@ -1,6 +1,9 @@
 
 import express from 'express';
+import cookieParser from 'cookie-parser';
+
 import { checkDatabase } from './db.js';
+import { authRouter } from './auth/routes.js';
 
 export function createApp(
   probe: () => Promise<void> = checkDatabase
@@ -10,6 +13,7 @@ export function createApp(
   app.disable('x-powered-by');
 
   app.use(express.json({ limit: '100kb' }));
+  app.use(cookieParser());
 
   // Application health check
   app.get('/api/health', (_req, res) => {
@@ -30,6 +34,9 @@ export function createApp(
       });
     }
   });
+
+  // Authentication routes
+  app.use('/api/auth', authRouter);
 
   // Unknown routes
   app.use((_req, res) => {

@@ -26,3 +26,7 @@ package-lock.backup
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Temporary authentication testing files
+auth-test.cookies
+auth-response.json
