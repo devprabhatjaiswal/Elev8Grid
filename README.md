@@ -1,262 +1,615 @@
 
 # Elev8Grid
 
-**Plan. Collaborate. Elevate.**
+### Plan. Collaborate. Elevate.
 
-A real-time collaborative task board being developed for
-the Elevexa AI Full Stack Developer recruitment assignment.
+Elev8Grid is a real-time collaborative task board
+application being developed to help teams organize,
+manage and track their work within shared workspaces.
 
-Developed by Prabhat Jaiswal.
+The project is developed as part of the Elevexa AI
+Full Stack Developer recruitment assignment.
 
 ## Project Status
 
-Step 03 — User Authentication completed.
+Currently under active development.
+
+Completed modules:
+
+- Application foundation
+- PostgreSQL database integration
+- User authentication
+- Workspace management
+- Role-based access control
+- Secure workspace invitations
+- Member management
+- Workspace frontend interface
+- Automated workspace security testing
+
+The current task board is a read-only demonstration.
+Persistent board and task management will be implemented
+in the next development stage.
 
 ## Technology Stack
 
-- Frontend: React, TypeScript, Vite
-- Backend: Node.js, Express, TypeScript
-- Database: PostgreSQL (Neon)
-- ORM: Prisma
-- Authentication: JWT, bcryptjs, HTTP-only cookies
-- Validation: Zod
-- Testing: Vitest, Supertest
-- Version Control: Git and GitHub
+| Layer | Technology |
+| --- | --- |
+| Frontend | React, TypeScript, Vite |
+| Backend | Node.js, Express, TypeScript |
+| Database | PostgreSQL |
+| Database Hosting | Neon |
+| ORM | Prisma |
+| Authentication | JWT, bcryptjs |
+| Validation | Zod |
+| Testing | Vitest, Supertest |
+| Version Control | Git, GitHub |
+| Real-Time Communication | Socket.IO (planned) |
+| Offline Storage | IndexedDB (planned) |
 
-## Implemented Features
-
-### Application Foundation
-
-- Responsive task board interface
-- Workspace sidebar
-- Task search and filters
-- Task details dialog
-- Application health monitoring
-
-### Database
-
-- PostgreSQL database integration
-- 15 relational database models
-- Prisma migrations
-- Demo database seeding
-- Database health monitoring
-- Database persistence verification
+## Features
 
 ### Authentication
 
 - User registration
 - Email and password login
-- Secure password hashing using bcrypt
+- Password hashing using bcrypt
 - JWT-based authentication
 - HTTP-only session cookies
-- One-hour session expiration
-- Protected user profile endpoint
-- Duplicate email prevention
+- Session verification
+- Logout functionality
 - Input validation
 - Authentication rate limiting
-- Trusted origin validation
-- Login and registration interface
-- Password visibility toggle
-- Session restoration on page refresh
-- Logout functionality
+- Trusted-origin validation
+- Protected API endpoints
+
+### Workspace Management
+
+- Create workspaces
+- View accessible workspaces
+- Switch between workspaces
+- Remember selected workspace
+- Rename workspaces
+- View workspace members
+- Workspace-specific authorization
+- Cross-workspace data isolation
+
+### Role-Based Access Control
+
+Elev8Grid supports four workspace roles:
+
+- Owner
+- Admin
+- Member
+- Viewer
+
+| Permission | Owner | Admin | Member | Viewer |
+| --- | --- | --- | --- | --- |
+| View workspace | Yes | Yes | Yes | Yes |
+| View members | Yes | Yes | Yes | Yes |
+| Update workspace | Yes | Yes | No | No |
+| Manage boards* | Yes | Yes | No | No |
+| Manage tasks* | Yes | Yes | Yes | No |
+| Invite members | Yes | Yes | No | No |
+| Manage regular members | Yes | Yes | No | No |
+| Manage administrators | Yes | No | No | No |
+| Delete workspace* | Yes | No | No | No |
+
+*Permission definitions are implemented.
+The corresponding board, task and workspace deletion
+operations are not yet available.
+
+Additional security rules:
+
+- Owners cannot be removed or demoted.
+- Admins cannot assign Owner privileges.
+- Admins cannot promote users to Admin.
+- Admins cannot modify or remove other Admins.
+- Members and Viewers cannot manage workspace roles.
+- Permissions are checked on the backend.
+- Membership is checked against the database.
+
+### Workspace Invitations
+
+- Generate secure invitation links.
+- Assign an invitation role.
+- Optionally restrict invitations to an email address.
+- Store hashed invitation tokens.
+- Return raw invitation tokens only when created.
+- Support invitation expiration.
+- Prevent invitation reuse.
+- Revoke pending invitations.
+- Accept invitations through authenticated accounts.
+- Protect against concurrent invitation acceptance.
+
+Invitations are currently shared manually using
+generated links. Automated email delivery is not
+implemented.
+
+### Member Management
+
+- Display workspace members and their roles.
+- Update permitted member roles.
+- Remove permitted workspace members.
+- Protect the workspace Owner.
+- Prevent unauthorized privilege escalation.
+- Enforce updated permissions on subsequent requests.
+- Deny workspace access after membership removal.
+
+### Frontend Interface
+
+- Responsive authentication pages
+- Workspace dashboard
+- Workspace switcher
+- Workspace creation dialog
+- Team members page
+- Invitation generation dialog
+- Invitation acceptance page
+- Workspace settings
+- Role-aware interface controls
+- API connectivity indicator
+- Loading and error states
+- Sample task board
+- Sample task search and filters
+- Task details preview
+
+## Project Architecture
+
+Elev8Grid uses a client-server architecture.
+
+    React + TypeScript Client
+                |
+                | HTTP / JSON
+                v
+        Express REST API
+                |
+                v
+     Authentication Middleware
+                |
+                v
+     Workspace Authorization
+                |
+                v
+         Business Logic
+                |
+                v
+            Prisma ORM
+                |
+                v
+       PostgreSQL Database
+
+Future real-time communication will use Socket.IO.
+
+The database remains the authoritative source of
+workspace membership and persistent application data.
 
 ## Project Structure
 
     Elev8Grid/
-    ├── client/
-    │   └── src/
-    │       ├── auth/
-    │       ├── components/
-    │       ├── main.tsx
-    │       └── style.css
-    ├── server/
-    │   ├── prisma/
-    │   │   ├── migrations/
-    │   │   ├── schema.prisma
-    │   │   ├── seed.ts
-    │   │   └── check.ts
-    │   ├── src/
-    │   │   ├── auth/
-    │   │   ├── app.ts
-    │   │   ├── db.ts
-    │   │   └── index.ts
-    │   └── .env.example
-    ├── README.md
-    ├── PROGRESS.md
-    ├── AI_USAGE.md
-    └── package.json
+    |
+    |-- client/
+    |   |-- src/
+    |   |   |-- auth/
+    |   |   |-- components/
+    |   |   |-- workspaces/
+    |   |   |-- data.ts
+    |   |   |-- main.tsx
+    |   |   |-- style.css
+    |   |   |-- useHealth.ts
+    |   |   |-- vite-env.d.ts
+    |   |-- index.html
+    |   |-- package.json
+    |   |-- tsconfig.json
+    |   |-- vite.config.ts
+    |
+    |-- server/
+    |   |-- prisma/
+    |   |   |-- migrations/
+    |   |   |-- schema.prisma
+    |   |   |-- seed.ts
+    |   |   |-- check.ts
+    |   |-- src/
+    |   |   |-- auth/
+    |   |   |-- workspaces/
+    |   |   |-- app.ts
+    |   |   |-- app.test.ts
+    |   |   |-- db.ts
+    |   |   |-- index.ts
+    |   |-- .env.example
+    |   |-- package.json
+    |   |-- tsconfig.json
+    |   |-- tsconfig.build.json
+    |
+    |-- .gitignore
+    |-- .gitattributes
+    |-- README.md
+    |-- PROGRESS.md
+    |-- AI_USAGE.md
+    |-- package.json
+    |-- package-lock.json
 
-## Prerequisites
+## Database Design
 
-- Node.js 22.12+ on a supported release
+The PostgreSQL schema contains the following models:
+
+| Model | Purpose |
+| --- | --- |
+| User | User accounts |
+| Workspace | Shared team workspaces |
+| Membership | Workspace roles |
+| Invitation | Secure workspace invitations |
+| Board | Project boards |
+| BoardList | Board columns |
+| Card | Individual tasks |
+| Assignment | Task assignees |
+| Label | Workspace labels |
+| CardLabel | Card-label relationships |
+| ChecklistItem | Task checklist items |
+| Comment | Task discussions |
+| Activity | Change history |
+| Operation | Operation deduplication |
+| Notification | User notifications |
+
+Some models are reserved for upcoming modules and
+are not yet exposed through application APIs.
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js compatible with package.json engines
 - npm
-- PostgreSQL or Neon database
 - Git
+- PostgreSQL database or Neon account
 
-Development environment: Node.js 24.
+Development has been tested using Node.js v24.20.0.
 
-## Installation
+### 1. Clone the Repository
 
-    git clone https://github.com/devprabhatjaiswal/Elev8Grid.git
-    cd Elev8Grid
-    npm install
+```bash
+git clone https://github.com/devprabhatjaiswal/Elev8Grid.git
+cd Elev8Grid
+```
 
-## Environment Configuration
+### 2. Install Dependencies
 
-Copy server/.env.example to server/.env.
+```bash
+npm ci
+```
 
-Configure the following variables:
+### 3. Configure Environment Variables
 
-    DATABASE_URL="YOUR_POOLED_DATABASE_URL"
-    DIRECT_URL="YOUR_DIRECT_DATABASE_URL"
-    JWT_SECRET="YOUR_SECURE_RANDOM_SECRET"
-    JWT_EXPIRES_IN="1h"
-    NODE_ENV="development"
-    APP_ORIGIN="http://localhost:5173"
+Create server/.env using server/.env.example.
 
-Generate a secure JWT secret:
+Windows CMD:
 
-    node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"
+```cmd
+copy server\.env.example server\.env
+```
 
-Never commit real environment credentials.
+Required configuration:
 
-The current authentication implementation uses a fixed
-one-hour session duration.
+```env
+DATABASE_URL="YOUR_POOLED_POSTGRESQL_URL"
+DIRECT_URL="YOUR_DIRECT_POSTGRESQL_URL"
+JWT_SECRET="YOUR_SECURE_RANDOM_SECRET"
+JWT_EXPIRES_IN="1h"
+NODE_ENV="development"
+APP_ORIGIN="http://localhost:5173"
+```
 
-## Database Setup
+Generate a secure random JWT secret:
 
-    npm run db:generate
-    npm run db:deploy
-    npm run db:seed
-    npm run test:db
+```bash
+node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"
+```
 
-The seed creates demonstration board data but does not
-create usable login credentials.
+The current authentication implementation uses a
+fixed one-hour session duration.
 
-Register an account through the application.
+Never commit actual environment credentials.
 
-## Run Locally
+### 4. Initialize the Database
 
-    npm run dev
+```bash
+npm run db:generate
+npm run db:deploy
+```
 
-Frontend:
+Optional demonstration data:
 
-http://localhost:5173
+```bash
+npm run db:seed
+```
 
-Backend:
+The seed script does not create usable login
+credentials. Register an account through the
+application to access the workspace interface.
 
-http://localhost:4000
+### 5. Start the Application
 
-## API Endpoints
+```bash
+npm run dev
+```
+
+Development URLs:
+
+- Frontend: http://localhost:5173
+- Backend: http://localhost:4000
+- API Health: http://localhost:4000/api/health
+- Database Health: http://localhost:4000/api/health/db
+
+## API Reference
+
+### Health Endpoints
 
 | Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | /api/health | Application health |
+| --- | --- | --- |
+| GET | /api/health | API health |
 | GET | /api/health/db | Database health |
-| POST | /api/auth/register | Register account |
+
+### Authentication Endpoints
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| POST | /api/auth/register | Register user |
 | POST | /api/auth/login | Login |
-| GET | /api/auth/me | Authenticated profile |
+| GET | /api/auth/me | Current user |
 | POST | /api/auth/logout | Logout |
 
-Authentication uses HTTP-only cookies.
+### Workspace Endpoints
 
-State-changing authentication requests require a
-trusted Origin header.
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| GET | /api/workspaces | List accessible workspaces |
+| POST | /api/workspaces | Create workspace |
+| GET | /api/workspaces/:workspaceId | Workspace details |
+| PATCH | /api/workspaces/:workspaceId | Rename workspace |
+| GET | /api/workspaces/:workspaceId/members | List members |
+
+### Invitation Endpoints
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| POST | /api/workspaces/:workspaceId/invitations | Create invitation |
+| GET | /api/workspaces/:workspaceId/invitations | List invitations |
+| POST | /api/workspaces/invitations/accept | Accept invitation |
+| DELETE | /api/workspaces/:workspaceId/invitations/:invitationId | Revoke invitation |
+
+### Member Management Endpoints
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| PATCH | /api/workspaces/:workspaceId/members/:memberId | Update role |
+| DELETE | /api/workspaces/:workspaceId/members/:memberId | Remove member |
+
+Protected endpoints require a valid authenticated
+session and appropriate workspace permissions.
+
+State-changing requests also require a trusted origin.
 
 ## Testing
 
-    npm test
-    npm run typecheck -w server
-    npm run build
-    npm run test:db
-    npm audit
+### Automated Test Suite
 
-### Step 03 Verification Results
+```bash
+npm test
+```
 
-- 4 existing API tests passed.
-- 20 authentication tests reported passed.
-- 11 manual backend checks passed.
-- 17 manual frontend checks passed.
-- Database persistence check passed.
-- TypeScript checking and production build passed.
-- Dependency audit reported zero vulnerabilities.
+Current test inventory:
 
-Authentication unit and API tests use a mocked database.
-Manual authentication tests use the development database.
+| Category | Tests |
+| --- | ---: |
+| API foundation | 4 |
+| Authentication | 20 |
+| Workspace permissions | 35 |
+| Workspace integration | 30 |
+| Total | 89 |
 
-## Architecture
+### Test Results
 
-Current architecture:
+- 59 foundation, authentication and permission tests
+  were verified through terminal output.
+- All 30 database integration tests were reported
+  passed by the developer.
+- Frontend and backend production builds passed.
+- The latest npm audit reported zero vulnerabilities.
 
-    React Client
-         |
-    Express REST API
-         |
-    Authentication Middleware
-         |
-    Prisma ORM
-         |
-    PostgreSQL Database
+The integration test terminal summary should be
+retained with the final submission evidence.
 
-Planned architecture:
+### Permission Tests
 
-    React Client
-         |
-    REST API + Socket.IO
-         |
-    Permission and Mutation Services
-         |
-    Transactional PostgreSQL Storage
+```bash
+npm run test -w server -- src/workspaces/permissions.test.ts
+```
 
-IndexedDB will be used for offline operations.
+### Database Integration Tests
 
-Real-time synchronization will be implemented without
-a ready-made synchronization engine.
+Create a separate PostgreSQL database named:
+
+    elev8grid_test
+
+Use the existing Prisma migrations to initialize it.
+
+Windows CMD configuration:
+
+```cmd
+set "TEST_DATABASE_URL=YOUR_POOLED_TEST_URL"
+set "TEST_DIRECT_URL=YOUR_DIRECT_TEST_URL"
+```
+
+Verify both database names before migration:
+
+```cmd
+node -e "for(const k of ['TEST_DATABASE_URL','TEST_DIRECT_URL']){const u=new URL(process.env[k]);console.log(k,u.pathname)}"
+```
+
+Both paths must be /elev8grid_test.
+
+Apply migrations:
+
+```cmd
+set "DATABASE_URL=%TEST_DATABASE_URL%"
+set "DIRECT_URL=%TEST_DIRECT_URL%"
+npm run db:deploy
+set DATABASE_URL=
+set DIRECT_URL=
+```
+
+Run integration tests:
+
+```bash
+npm run test -w server -- src/workspaces/workspace.integration.test.ts
+```
+
+Run the full suite:
+
+```bash
+npm test
+```
+
+Integration tests are skipped when test database
+credentials are missing.
+
+Skipped tests must not be counted as passed.
+
+The integration suite creates temporary test users,
+workspaces and invitations and attempts to remove
+its own records during cleanup.
+
+Do not use production database credentials.
+
+Clear temporary credentials after testing:
+
+```cmd
+set TEST_DATABASE_URL=
+set TEST_DIRECT_URL=
+set DATABASE_URL=
+set DIRECT_URL=
+```
+
+### Security Test Coverage
+
+- Unauthenticated access
+- Cross-workspace isolation
+- Role-based permissions
+- Unauthorized workspace updates
+- Invitation token hashing
+- Invitation token exposure
+- Email-restricted invitations
+- Expired invitations
+- Revoked invitations
+- Single-use invitation enforcement
+- Concurrent invitation acceptance
+- Unauthorized privilege escalation
+- Owner protection
+- Existing-session permission enforcement
+- Membership access revocation
+- Trusted-origin validation
+
+### Database Connectivity Test
+
+```bash
+npm run test:db
+```
+
+### TypeScript Verification
+
+```bash
+npm run typecheck -w server
+```
+
+### Production Build
+
+```bash
+npm run build
+```
+
+### Dependency Audit
+
+```bash
+npm audit
+```
+
+## Security Design
+
+Elev8Grid follows these security principles:
+
+1. Never store plaintext passwords.
+2. Validate authentication on protected routes.
+3. Enforce workspace permissions on the server.
+4. Never trust frontend role restrictions alone.
+5. Hash invitation tokens before database storage.
+6. Protect Owner membership.
+7. Prevent unauthorized privilege escalation.
+8. Recheck database membership for protected requests.
+9. Use database transactions for sensitive changes.
+10. Keep credentials outside version control.
 
 ## Current Limitations
 
-- Board data displayed in the UI is still a local preview.
-- Workspace permissions are not implemented yet.
-- Real-time collaboration is not implemented yet.
-- Offline synchronization is not implemented yet.
+- The board currently displays local sample tasks.
+- Persistent board and task CRUD is not implemented.
+- Real-time synchronization is not implemented.
+- Presence and editing indicators are pending.
+- Offline operation handling is pending.
+- Collaborative conflict resolution is pending.
+- Socket-level authorization and revocation are pending.
+- Activity history and undo are pending.
+- Email invitation delivery is not implemented.
+- Email verification and password recovery are pending.
 - Logout clears the browser cookie but does not revoke
-  independently copied JWTs.
-- Rate limiting uses in-memory storage.
-- Automatic session expiry handling in an open dashboard
-  is pending.
+  an independently copied JWT before expiration.
+- Authentication rate limiting is currently in memory.
 - Production HTTPS and proxy configuration are pending.
-- Email verification and password recovery are not implemented.
-
-Prisma dependency overrides for deepmerge-ts and effect
-were introduced to address reported vulnerabilities.
-Compatibility must continue to be verified.
+- Frontend membership changes are not pushed in real time.
+- Modal accessibility requires further improvement.
+- Prisma dependency overrides require compatibility
+  verification during future upgrades.
+- Full end-to-end and load testing are pending.
 
 ## Development Roadmap
 
-1. Application initialization
-2. PostgreSQL database integration
-3. User authentication
-4. Workspace and role management
-5. Board, list and card management
-6. Advanced card features
-7. Drag and drop
-8. Real-time collaboration
-9. Concurrency control
-10. Offline synchronization
-11. Security and access revocation
-12. Activity history and undo
-13. Search, filters and notifications
-14. Automated and load testing
-15. Deployment and documentation
+| Stage | Module | Status |
+| --- | --- | --- |
+| 01 | Application foundation | Completed |
+| 02 | Database architecture | Completed |
+| 03 | Authentication | Completed |
+| 04 | Workspace and role management | Completed |
+| 05 | Board, list and card CRUD | Next |
+| 06 | Advanced card features | Pending |
+| 07 | Drag-and-drop ordering | Pending |
+| 08 | Real-time synchronization | Pending |
+| 09 | Concurrent operation handling | Pending |
+| 10 | Offline synchronization | Pending |
+| 11 | Security and access revocation | Pending |
+| 12 | Activity history and undo | Pending |
+| 13 | Search, filters and notifications | Pending |
+| 14 | Automated and load testing | Pending |
+| 15 | Documentation and deployment | Pending |
 
-## AI Usage
+## AI Assistance
 
-AI assistance is disclosed in AI_USAGE.md.
+AI tools have been used for architecture planning,
+code generation, debugging, test development and
+documentation.
+
+See AI_USAGE.md for details.
 
 ## Developer
 
 Prabhat Jaiswal
-B.Tech Computer Science and Engineering
 
-GitHub:
+B.Tech - Computer Science and Engineering
+
+GitHub: https://github.com/devprabhatjaiswal
+
+Repository:
 https://github.com/devprabhatjaiswal/Elev8Grid
+
+## Assignment
+
+Elevexa AI - Full Stack Developer Recruitment
+
+Elev8Grid is an independent implementation developed
+for the recruitment assignment.

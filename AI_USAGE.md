@@ -3,155 +3,419 @@
 
 ## Project
 
-Elev8Grid — Real-Time Collaborative Task Board
+Elev8Grid - Real-Time Collaborative Task Board
 
 Developer: Prabhat Jaiswal
 
-## AI Tool Used
+Assignment: Elevexa AI Full Stack Developer Recruitment
 
-ChatGPT by OpenAI.
+## AI Tools Used
 
-AI assistance is used for architecture planning,
-code generation, debugging, testing and documentation.
+- ChatGPT
 
-## Step 01 — Application Initialization
+AI assistance has been used during project planning,
+implementation, debugging, testing and documentation.
+
+This disclosure is maintained throughout development
+to accurately describe the involvement of AI tools.
+
+## Scope of AI Assistance
+
+AI has assisted with:
+
+- Application architecture
+- Technology stack selection
+- Development roadmap
+- Project structure
+- Backend implementation
+- Frontend implementation
+- Database schema design
+- Authentication implementation
+- Authorization logic
+- Invitation security
+- Transaction design
+- Automated test generation
+- Debugging
+- Documentation
+- Git command guidance
+
+AI-generated code has been provided as complete
+files and implementation instructions.
+
+The developer integrates the code into the local
+project, configures services, executes commands,
+performs testing and manages the Git repository.
+
+## Step 01 - Application Foundation
 
 AI assistance included:
 
-- Initial project architecture and scaffold
-- React dashboard implementation
+- Project architecture recommendations
+- Monorepo structure
+- Initial React interface
 - Express API foundation
-- Task card and task details components
-- Search and filtering implementation
-- Health monitoring
-- Automated smoke tests
-- Development documentation
+- Sample task board
+- API health monitoring
+- Initial automated tests
+- README documentation
 
-The developer selected the Elev8Grid name and branding,
-configured the local environment, executed the tests
-and committed the application to GitHub.
+Developer activities included:
 
-### Issues and Corrections
+- Installing dependencies
+- Running the application locally
+- Testing the dashboard
+- Running automated tests
+- Resolving dependency warnings
+- Creating and pushing the initial Git commit
 
-Initial Vitest dependencies had reported vulnerabilities.
-The developer upgraded Vitest to version 5.1.2 and
-verified the application through tests and builds.
-
-## Step 02 — Database Integration
+## Step 02 - Database Architecture
 
 AI assistance included:
 
-- Relational database schema design
-- Prisma model generation
-- Database configuration
-- Migration instructions
+- PostgreSQL and Prisma architecture
+- Database schema generation
+- Relationship and index design
+- Database connection configuration
 - Seed script generation
-- Database persistence checks
-- Database health API
-- TypeScript configuration
+- Database health endpoint
+- Database verification script
+- TypeScript build configuration
 - Dependency troubleshooting
 
-### Issues and Corrections
+Developer activities included:
 
-1. The initial Prisma schema was empty.
-   The schema was populated and validated.
+- Creating the Neon database
+- Configuring private database credentials
+- Applying Prisma migrations
+- Running database validation
+- Running the seed script
+- Testing database connectivity
+- Verifying builds
+- Creating and pushing the database commit
 
-2. Prisma dependencies reported vulnerabilities.
-   Dependency overrides were applied and tested.
-
-3. TypeScript configuration required separate
-   development and production build settings.
-
-4. The seed transaction failed with Prisma error P2028.
-   The transaction timeout was increased and the
-   seed was successfully executed.
-
-5. Prisma Studio encountered a Windows spawn error.
-   Running Studio without automatic browser launch
-   provided a working alternative.
-
-The developer configured Neon PostgreSQL, executed
-migrations, verified persistence and committed the changes.
-
-## Step 03 — Authentication
+## Step 03 - Authentication
 
 AI assistance included:
 
-- Authentication architecture planning
-- bcrypt password hashing implementation
-- JWT signing and verification
-- HTTP-only cookie configuration
+- Authentication architecture
+- bcrypt password hashing
+- JWT authentication
+- Session cookie configuration
 - Authentication middleware
-- Registration, login, profile and logout endpoints
-- Zod request validation
-- Authentication rate limiting
-- Trusted origin validation
-- Login and registration interface
-- Responsive CSS styling
-- React authentication context
-- Frontend API integration
-- Dashboard authentication integration
-- Automated authentication test generation
-- Manual testing instructions
-- Documentation updates
+- Trusted-origin validation
+- Rate limiting
+- Zod validation
+- Login and registration interfaces
+- Authentication context
+- Authentication test generation
 
-### Security Decisions
+Developer activities included:
 
-- Passwords are hashed rather than stored as plain text.
-- Authentication tokens are stored in HTTP-only cookies.
-- JWT verification restricts the signing algorithm.
-- Session duration is one hour.
-- State-changing authentication requests validate Origin.
-- Authentication responses are not cached.
-- Sensitive environment variables are excluded from Git.
+- Installing authentication dependencies
+- Configuring environment variables
+- Integrating backend and frontend files
+- Running authentication API tests
+- Testing registration and login
+- Testing logout and session restoration
+- Running automated tests
+- Reviewing staged files
+- Committing authentication changes
 
-### Issues and Corrections
+## Step 04 - Workspace and Role Management
 
-1. Authentication profile endpoint initially returned 404.
-   Application configuration was checked and the backend
-   was restarted. The endpoint subsequently returned
-   the expected 401 response.
+### Backend Assistance
 
-2. A JWT secret appeared in shared terminal output.
-   AI recommended rotating the secret and avoiding
-   sharing authentication credentials.
+AI generated or assisted with:
 
-3. Authentication tests were designed with mocked
-   database operations to avoid modifying real data.
+- Workspace routes
+- Workspace membership middleware
+- Role-based permission matrix
+- Member management restrictions
+- Secure invitation routes
+- Invitation token hashing
+- Invitation expiration handling
+- Invitation acceptance logic
+- Transaction handling
+- Membership update operations
+- Membership removal operations
 
-### Developer Verification
+### Frontend Assistance
 
-The developer performed manual authentication API tests,
-frontend testing, automated test execution, TypeScript
-checking, production builds and database verification.
+AI generated or assisted with:
 
-The developer reported successful completion of these
-checks. The final dependency audit reported zero
-vulnerabilities.
+- Workspace API client
+- Workspace context
+- Workspace switching
+- Workspace creation dialog
+- Invitation generation interface
+- Invitation acceptance interface
+- Team member management interface
+- Workspace settings
+- Role-aware interface controls
+- Responsive styling
+- Dashboard integration
 
-### Remaining Limitations
+### Testing Assistance
 
-- Mocked tests do not replace full integration tests.
-- In-memory rate limiting is not distributed.
-- Logout does not revoke independently copied JWTs.
-- Production security configuration requires further work.
-- Workspace permissions and real-time synchronization
-  are not yet implemented.
+AI generated:
 
-## Responsible AI Usage
+- 35 workspace permission unit tests
+- 30 workspace database integration tests
+- Manual security testing instructions
+- Test database configuration instructions
+- Concurrent invitation acceptance tests
+- Membership revocation tests
 
-AI-generated code is reviewed and tested during
-development.
+The integration test suite was designed to use
+a separate database named elev8grid_test.
 
-No existing open-source task board has been forked
-or copied as the application foundation.
+### Developer Activities
 
-No ready-made real-time synchronization engine has
-been introduced.
+The developer:
 
-AI-generated suggestions may contain errors and require
-developer verification.
+- Created the workspace implementation files
+- Integrated the workspace frontend
+- Tested workspace creation and switching
+- Tested role restrictions
+- Tested invitation creation and acceptance
+- Tested member role changes and removal
+- Created the separate Neon test database
+- Executed automated tests
+- Verified TypeScript compilation
+- Verified production builds
+- Executed dependency audits
+- Reviewed Git status
 
-The developer is responsible for understanding the
-implementation and explaining it during the technical
-review.
+## AI-Generated Issues and Corrections
+
+### 1. Dependency Compatibility
+
+Initial project dependencies produced npm audit
+warnings involving the Vitest dependency tree.
+
+AI suggested updating Vitest.
+
+Vitest 5.1.2 was installed and subsequent tests
+and dependency audits passed.
+
+### 2. Prisma Dependency Warnings
+
+Prisma dependencies produced security warnings
+involving deepmerge-ts and effect.
+
+AI suggested dependency overrides.
+
+The developer reinstalled the dependency tree
+and verified Prisma generation and builds.
+
+These overrides remain a compatibility risk
+that requires verification during upgrades.
+
+### 3. Seed Transaction Timeout
+
+The initial database seed failed with P2028.
+
+AI suggested increasing the transaction timeout.
+
+The subsequent seed execution passed.
+
+The precise original failure mechanism was not
+independently established.
+
+### 4. Authentication Endpoint Configuration
+
+An authentication endpoint initially returned 404.
+
+AI assisted with checking router configuration
+and restarting the development server.
+
+The endpoint subsequently returned the expected
+authentication response.
+
+### 5. Workspace Router Configuration
+
+Invitation endpoints initially returned 404.
+
+AI assisted with checking imports and mounting
+the workspace invitation and member routers.
+
+The endpoints subsequently responded.
+
+### 6. Windows Prisma Generation Error
+
+Prisma generation encountered an EPERM error
+during development.
+
+AI suggested stopping the running development
+server before regenerating Prisma Client.
+
+The subsequent generation and build passed.
+
+A Windows file lock was considered a likely
+cause but was not independently proven.
+
+### 7. Frontend Import Resolution
+
+Workspace filenames did not initially match
+their expected imports.
+
+AI assisted with identifying the filename
+and capitalization mismatches.
+
+The filenames were corrected.
+
+### 8. Incorrect TypeScript Property
+
+AI-generated frontend code incorrectly referenced:
+
+column.title
+
+The existing data structure uses:
+
+column.name
+
+TypeScript detected the incorrect references.
+
+Both references were corrected and the
+production frontend build passed.
+
+### 9. Integration Test File Detection
+
+Vitest initially reported that no integration
+test files were found.
+
+AI provided the complete integration test file
+again and explained how to save and verify it.
+
+The developer subsequently reported completing
+the integration test suite.
+
+### 10. Integration Test Contract Assumptions
+
+The generated integration tests assumed certain
+API response fields and HTTP status codes.
+
+These assumptions require verification against
+the actual backend implementation.
+
+The expired invitation test currently accepts
+multiple expected client-error status codes.
+
+The final API contract should be documented
+and the assertion tightened where appropriate.
+
+## Security Considerations
+
+AI assistance included recommendations to:
+
+- Hash user passwords
+- Use HTTP-only session cookies
+- Validate trusted origins
+- Protect authenticated endpoints
+- Enforce permissions on the backend
+- Hash invitation tokens
+- Protect workspace Owner membership
+- Prevent unauthorized privilege escalation
+- Use database transactions
+- Isolate integration test data
+- Keep credentials outside Git
+
+A JWT secret appeared in shared terminal output
+during authentication setup.
+
+AI recommended generating a replacement secret.
+
+Secret rotation should be verified locally.
+No actual secret is included in this document.
+
+## Verification Evidence
+
+Directly reviewed terminal results:
+
+- 4 API foundation tests passed
+- 20 authentication tests passed
+- 35 workspace permission tests passed
+- Total directly reviewed tests: 59
+- Frontend production build passed
+- Backend production build passed
+- Prisma Client generation passed
+- Latest npm audit reported zero vulnerabilities
+
+Developer-reported verification:
+
+- 30 database integration tests passed
+- Complete test suite: 89 passed
+- No failed or skipped tests
+- Workspace frontend manual tests passed
+- Invitation and member security tests passed
+
+The integration test terminal summary has not
+been independently inspected by the AI assistant.
+
+The developer should retain the complete test
+output for the final assignment submission.
+
+Passing tests do not establish that the entire
+application is free of security defects.
+
+## Implementation Ownership
+
+The project is being developed incrementally
+with substantial AI coding assistance.
+
+AI has generated implementation code and tests,
+while the developer performs local integration,
+configuration, execution, testing and version
+control activities.
+
+The project is not presented as entirely
+handwritten or developed without AI assistance.
+
+## External Libraries
+
+Elev8Grid uses standard development libraries,
+including React, Express, Prisma, Vitest,
+Supertest, bcryptjs, jsonwebtoken and Zod.
+
+No existing task board application has been
+intentionally forked or copied.
+
+No ready-made collaborative synchronization
+engine has been implemented.
+
+Future real-time synchronization will require
+application-specific operation handling,
+authorization and conflict resolution.
+
+## Current Limitations
+
+AI-generated code requires continued review.
+
+The following areas remain incomplete:
+
+- Persistent board and task operations
+- Real-time synchronization
+- Concurrent board updates
+- Offline operation queues
+- Socket-level permission enforcement
+- Activity history
+- Undo operations
+- Production deployment
+- End-to-end testing
+- Fifty-user load testing
+
+## Developer Responsibility
+
+The developer is responsible for:
+
+- Understanding the implementation
+- Reviewing generated code
+- Protecting credentials
+- Running tests
+- Verifying security assumptions
+- Correcting implementation defects
+- Maintaining accurate documentation
+- Explaining architecture during code review
+
+This disclosure will be updated as additional
+development stages are completed.

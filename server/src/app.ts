@@ -5,6 +5,10 @@ import cookieParser from 'cookie-parser';
 import { checkDatabase } from './db.js';
 import { authRouter } from './auth/routes.js';
 
+import { workspaceRouter } from './workspaces/routes.js';
+import { invitationRouter } from './workspaces/invitations.js';
+import { memberRouter } from './workspaces/members.js';
+
 export function createApp(
   probe: () => Promise<void> = checkDatabase
 ) {
@@ -12,15 +16,18 @@ export function createApp(
 
   app.disable('x-powered-by');
 
-  app.use(express.json({ limit: '100kb' }));
+  app.use(express.json({
+    limit: '100kb',
+  }));
+
   app.use(cookieParser());
 
-  // Application health check
   app.get('/api/health', (_req, res) => {
-    res.json({ status: 'ok' });
+    res.json({
+      status: 'ok',
+    });
   });
 
-  // Database health check
   app.get('/api/health/db', async (_req, res) => {
     try {
       await probe();
@@ -35,37 +42,43 @@ export function createApp(
     }
   });
 
-  // Authentication routes
   app.use('/api/auth', authRouter);
+  app.use('/api/workspaces', invitationRouter);
+  app.use('/api/workspaces', memberRouter);
+  app.use('/api/workspaces', workspaceRouter);
 
-  // Unknown routes
   app.use((_req, res) => {
     res.status(404).json({
       error: 'Not found',
     });
   });
 
-  // Global error handler
-  const errorHandler: express.ErrorRequestHandler = (
-    err,
-    _req,
-    res,
-    _next
-  ) => {
-    const status =
-      err.type === 'entity.parse.failed'
-        ? 400
-        : err.type === 'entity.too.large'
-          ? 413
-          : 500;
+  const errorHandler: express.ErrorRequestHandler =
+    (err, req, res, _next) => {
 
-    res.status(status).json({
-      error:
-        status === 500
-          ? 'Internal server error'
-          : 'Invalid request body',
-    });
-  };
+      if (process.env.NODE_ENV === 'development') {
+        console.error(
+          '[API ERROR]',
+          req.method,
+          req.path,
+          err
+        );
+      }
+
+      const status =
+        err.type === 'entity.parse.failed'
+          ? 400
+          : err.type === 'entity.too.large'
+            ? 413
+            : 500;
+
+      res.status(status).json({
+        error:
+          status === 500
+            ? 'Internal server error'
+            : 'Invalid request body',
+      });
+    };
 
   app.use(errorHandler);
 
