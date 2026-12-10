@@ -613,3 +613,11 @@ Elevexa AI - Full Stack Developer Recruitment
 
 Elev8Grid is an independent implementation developed
 for the recruitment assignment.
+
+## Consolidated deadline build (unverified)
+
+The board overview now uses database boards and lists/cards, with archive/restore, card drag/drop, comments, checklist, assignees, labels, search, activity and limited undo. The operation endpoint uses board revisions and persisted operation IDs. The state endpoint is polled once per second; this is not WebSocket collaboration. Pending task operations are stored locally and can be retried manually. No schema migration is needed beyond the existing initial migration.
+
+Run `npm ci`, `npm run db:generate`, `npm run typecheck -w server`, `npm test`, `npm run build`, `npm audit`, then `npm run dev`. Use two browser profiles to test shared workspace access, concurrent edits, offline retry, and revocation. Do not count skipped tests as passes. Production deployment needs HTTPS and a same-origin reverse proxy for `/api`, with APP_ORIGIN set to the public origin. No deployment or load test has been verified.
+
+Limitations: no presence/editing indicators, no socket transport, no full offline queue, no automatic merge, no full per-card undo/history UI, no list drag/drop, no complete filter set, no 50-user verified load test. Board-level CRUD is not included in operation history. Polling latency depends on database and network. Browser prompts and native drag/drop are basic and mobile/accessibility support is limited. Existing board state can remain visible during network loss. This is a candidate build, not a completed assignment certification.

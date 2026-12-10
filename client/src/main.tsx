@@ -1,3 +1,4 @@
+import BoardView from './boards/Board';
 
 import React, {
   useEffect,
@@ -410,7 +411,7 @@ function Dashboard() {
           </div>
         ) : (
           <React.Fragment key={activeWorkspace.id}>
-            {page === 'overview' && <BoardPreview />}
+            {page === 'overview' && <BoardView workspace={activeWorkspace} />}
 
             {page === 'members' && (
               <WorkspaceMembers
